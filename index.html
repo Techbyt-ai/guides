@@ -473,6 +473,8 @@ const CF0="https://d2ol7oe51mr4n9.cloudfront.net/user_3GNF0Bf66ELMZWUKiYp3TZWeV9
 const DR=id=>"https://drive.google.com/file/d/"+id+"/view";
 /* topic: cc = Claude Code, cr = Creative, bz = Business, ig = Instagram */
 const G=[
+ {k:"founder",kw:"FOUNDER",d:"2026-11-22",tp:"bz",t:"The Founder skill: install and use guide",s:"Three ways to install it, the order to run the eleven skills, and what the results can and cannot tell you.",u:CF1+"5e9313a7-7e3b-48a3-9d8f-4fe0eb0aed5c.pdf",c:CF1+"f638e37c-17ca-47a3-8464-8f100f157852.jpg"},
+ {k:"arena",kw:"ARENA",d:"2026-11-22",tp:"cc",t:"The Arena skill: install and use guide",s:"Three ways to install it, the commands and flags, and what a full run costs in tokens.",u:CF1+"76e973c5-a054-4cee-9fca-4e2b2e1d867b.pdf",c:CF1+"96dd9efc-236b-499a-b456-dcf5c5e3157f.jpg"},
  {k:"plugins",kw:"PLUGINS",d:"2026-11-21",tp:"cc",t:"4 Claude Code plugins: install guide",s:"What each plugin does and the exact commands to install it.",u:CF1+"eee02ff3-3b7c-4f0f-994c-1ad7ea7f42ea.pdf"},
  {k:"wifi",kw:"WIFI",d:"2026-11-21",tp:"cc",t:"Slow Wi-Fi prompts for Claude Code",s:"Prompts that help you find and fix a slow connection.",u:CF1+"b5b1684d-529e-4c58-a061-c6a44ba106ec.pdf"},
  {k:"loop",kw:"LOOP",d:"2026-11-20",tp:"ig",t:"One-person marketing team: LOOP template",s:"A one-page plan for running your content like a small team.",u:CF1+"8a238efb-918e-4735-a1d3-51c0d8678208.pdf"},
@@ -507,7 +509,7 @@ document.getElementById("nguides").textContent=G.length+" guides";
 function card(g,i,rank){
   const el=document.createElement("article");
   const p=PAL[i%PAL.length]; el.className="card pop"; el.style.setProperty("--g1",p[0]); el.style.setProperty("--g2",p[1]);
-  el.innerHTML=`<div class="frame"><img src="covers/${g.k}.jpg" alt="" width="497" height="702" loading="lazy">${isNew(g.d)?'<span class="badge">New</span>':""}${rank?`<span class="rank">${rank}</span>`:""}</div>
+  el.innerHTML=`<div class="frame"><img src="${g.c||`covers/${g.k}.jpg`}" alt="" width="497" height="702" loading="lazy">${isNew(g.d)?'<span class="badge">New</span>':""}${rank?`<span class="rank">${rank}</span>`:""}</div>
   <div class="meta"><div class="row"><span>${fmt(g.d)}</span><span class="kw"></span></div><h3></h3><p></p>
   <button class="open" type="button">Open PDF <span aria-hidden="true">↗</span></button></div>`;
   el.querySelector(".kw").textContent=g.kw; el.querySelector("h3").textContent=g.t; el.querySelector("p").textContent=g.s;
